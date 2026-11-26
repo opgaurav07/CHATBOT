@@ -1,0 +1,217 @@
+/* Modern ChatGPT-inspired styling with NVIDIA accent and Dark/Light theme tokens */
+
+:root {
+  --nv-accent: #76b900;
+  --nv-accent-hover: #5e9400;
+  --nv-accent-soft: rgba(118, 185, 0, 0.14);
+}
+
+/* Base layout adjustments */
+.block-container {
+  max-width: 920px;
+  padding-top: 1.5rem;
+  padding-bottom: 5.5rem;
+}
+
+/* Header bar */
+.chat-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-elevated);
+  margin-bottom: 1.1rem;
+}
+
+.chat-topbar-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: var(--text-primary);
+}
+
+.chat-topbar-model {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  background: var(--surface-subtle);
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+}
+
+/* Status pill */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  border: 1px solid var(--border-color);
+  background: var(--surface-elevated);
+  color: var(--text-primary);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status-dot.ok {
+  background: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+}
+
+.status-dot.warn {
+  background: #f59e0b;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+}
+
+.status-dot.err {
+  background: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+}
+
+/* Welcome hero */
+.welcome-hero {
+  text-align: center;
+  padding: 2.2rem 1rem 1.4rem 1rem;
+}
+
+.welcome-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  background: var(--nv-accent-soft);
+  color: var(--nv-accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.85rem;
+}
+
+.welcome-hero h1 {
+  font-size: 1.95rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem 0;
+  color: var(--text-primary);
+}
+
+.welcome-hero p {
+  font-size: 0.96rem;
+  color: var(--text-secondary);
+  max-width: 560px;
+  margin: 0 auto;
+  line-height: 1.55;
+}
+
+/* Chat message styling */
+[data-testid="stChatMessage"] {
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 0.7rem;
+  border: 1px solid var(--border-color);
+  background: var(--assistant-bubble);
+}
+
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {
+  background: var(--user-bubble);
+}
+
+.msg-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.45rem;
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+}
+
+.feature-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  background: var(--nv-accent-soft);
+  color: var(--nv-accent);
+  border: 1px solid rgba(118, 185, 0, 0.28);
+}
+
+.feature-badge.web {
+  background: rgba(59, 130, 246, 0.13);
+  color: #3b82f6;
+  border-color: rgba(59, 130, 246, 0.28);
+}
+
+/* Sidebar refinement */
+section[data-testid="stSidebar"] .stButton > button {
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+.sidebar-section-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  margin: 0.8rem 0 0.35rem 0;
+}
+
+.doc-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.42rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-subtle);
+  font-size: 0.8rem;
+  margin-bottom: 0.35rem;
+  color: var(--text-primary);
+}
+
+.doc-chip-meta {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+/* Source cards */
+.source-link-item {
+  display: block;
+  padding: 0.48rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-subtle);
+  margin-bottom: 0.4rem;
+  text-decoration: none;
+  color: var(--text-primary);
+}
+
+.source-link-item:hover {
+  border-color: var(--nv-accent);
+}
+
+.source-link-title {
+  font-size: 0.83rem;
+  font-weight: 600;
+}
+
+.source-link-url {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  word-break: break-all;
+}

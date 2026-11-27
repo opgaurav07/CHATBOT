@@ -190,10 +190,10 @@ def build_system_prompt(
     if pdf_context:
         sections.append(
             "DOCUMENT CONTEXT INSTRUCTIONS:\n"
-            "The user has uploaded PDF document(s). Use the retrieved excerpts below to answer "
-            "their question accurately. Cite the filename and page number(s) (for example: "
-            "`filename.pdf, p. 3`) for facts drawn from the PDFs. If the excerpts do not contain "
-            "the answer, state that clearly.\n\n"
+            "The user has attached PDF document(s). Give the direct, exact solution or answer "
+            "from the retrieved excerpts immediately without unnecessary preamble or filler. "
+            "Cite the filename and page number(s) (for example: `STATS.pdf, p. 1`) for facts "
+            "drawn from the PDFs. If the excerpts do not contain the answer, state that clearly.\n\n"
             f"{pdf_context}"
         )
 

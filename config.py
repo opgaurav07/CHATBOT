@@ -127,6 +127,13 @@ DB_PATH = DATABASE_DIR / "chat_history.db"
 UPLOAD_DIR = BASE_DIR / "uploaded_files"
 ASSETS_DIR = BASE_DIR / "assets"
 
+
+def get_workspace_pdfs() -> list[Path]:
+    """Return PDF files placed directly in the project root folder (e.g., STATS.pdf)."""
+    return sorted(
+        p for p in BASE_DIR.iterdir() if p.is_file() and p.suffix.lower() == ".pdf"
+    )
+
 # Limits and RAG settings
 MAX_PDF_SIZE_MB = 20
 MAX_PDF_SIZE_BYTES = MAX_PDF_SIZE_MB * 1024 * 1024

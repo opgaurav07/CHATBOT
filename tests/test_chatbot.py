@@ -316,6 +316,7 @@ def test_streamlit_ui_apptest(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -
     )
     monkeypatch.setattr("modules.chat.NVIDIA_API_KEY", "nvapi-test-key")
     monkeypatch.setattr("modules.chat._create_client", lambda **kwargs: mock_client)
+    monkeypatch.setattr("config.get_workspace_pdfs", lambda: [])
 
     app_path = Path(__file__).resolve().parent.parent / "app.py"
     at = AppTest.from_file(str(app_path), default_timeout=15)

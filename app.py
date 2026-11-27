@@ -17,6 +17,7 @@ from config import (
     NVIDIA_API_KEY,
     NVIDIA_BASE_URL,
     NVIDIA_MODEL,
+    get_workspace_pdfs,
 )
 from modules.chat import (
     ChatServiceError,
@@ -178,6 +179,24 @@ def render_copy_button(text: str, key: str, theme: str) -> None:
         components.html(snippet, height=34)
 
 
+def _workspace_pdf_records(conversation_id: str) -> list[dict[str, Any]]:
+    """Build document records for workspace-attached PDFs unless dismissed for this chat."""
+    dismissed: set[str] = st.session_state.get("dismissed_workspace_pdfs", set())
+    records: list[dict[str, Any]] = []
+    for pdf_path in get_workspace_pdfs():
+        key = f"{conversation_id}:{pdf_path.name}"
+        if key in dismissed:
+            continue
+        records.append(
+            {
+                "filename": pdf_path.name,
+                "file_path": str(pdf_path),
+                "is_workspace": True,
+            }
+        )
+    return records
+
+
 def get_vector_store(
     conversation_id: str, history_mgr: ChatHistoryManager
 ) -> PDFVectorStore:
@@ -185,7 +204,9 @@ def get_vector_store(
     stores: dict[str, PDFVectorStore] = st.session_state.setdefault("vector_stores", {})
     if conversation_id not in stores:
         store = PDFVectorStore()
-        docs = history_mgr.get_documents(conversation_id)
+        docs = history_mgr.get_documents(conversation_id) + _workspace_pdf_records(
+            conversation_id
+        )
         if docs and NVIDIA_API_KEY:
             try:
                 store.load_from_document_records(docs)
@@ -429,7 +450,16 @@ def render_sidebar(
                         st.error(str(exc))
 
         saved_docs = history_mgr.get_documents(active_id)
-        if saved_docs:
+        workspace_docs = _workspace_pdf_records(active_id)
+        if saved_docs or workspace_docs:
+            for doc in workspace_docs:
+                st.markdown(
+                    f'<div class="doc-chip">'
+                    f'<span>📄 {html.escape(doc["filename"])}</span>'
+                    f'<span class="doc-chip-meta">Attached</span>'
+                    f"</div>",
+                    unsafe_allow_html=True,
+                )
             for doc in saved_docs:
                 st.markdown(
                     f'<div class="doc-chip">'
@@ -440,6 +470,9 @@ def render_sidebar(
                 )
             if st.button("Remove PDFs from Chat", use_container_width=True, key="clear_pdfs"):
                 history_mgr.clear_documents(active_id)
+                dismissed = st.session_state.setdefault("dismissed_workspace_pdfs", set())
+                for doc in workspace_docs:
+                    dismissed.add(f"{active_id}:{doc['filename']}")
                 if active_id in st.session_state.get("vector_stores", {}):
                     st.session_state["vector_stores"][active_id].clear()
                 st.rerun()
@@ -559,10 +592,11 @@ def handle_user_turn(
     used_pdf_rag = False
 
     with st.chat_message("assistant", avatar="🤖"):
-        # 1. Retrieve PDF context if documents are indexed for this conversation
+        # 1. Retrieve PDF context if documents (uploaded or workspace-attached) are indexed
         saved_docs = history_mgr.get_documents(conversation_id)
-        if saved_docs:
-            with st.spinner("Searching uploaded PDFs..."):
+        workspace_docs = _workspace_pdf_records(conversation_id)
+        if saved_docs or workspace_docs:
+            with st.spinner("Searching attached PDFs..."):
                 try:
                     vector_store = get_vector_store(conversation_id, history_mgr)
                     if vector_store.chunks:
